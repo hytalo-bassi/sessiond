@@ -1,0 +1,15 @@
+[Unit]
+Description=Theos Session Manager
+After=dbus.service
+
+[Service]
+Type=dbus
+BusName=org.theos.Session1
+ExecStart=@BINDIR@/theos-sessiond --system-schema-dir @SCHEMA_DIR@
+Restart=on-failure
+# Exit 3 means another process already owns org.theos.Session1. Restarting
+# here would only race that healthy owner.
+RestartPreventExitStatus=3
+
+[Install]
+WantedBy=default.target

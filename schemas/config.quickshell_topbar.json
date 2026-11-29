@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "namespace": "config.quickshell_topbar",
+  "owner": "org.theos.quickshell_topbar",
+  "custom": true,
+  "keys": {
+    "height": {
+      "type": "int",
+      "default": 30,
+      "min": 1,
+      "max": 200,
+      "writable": true
+    },
+    "font": {
+      "type": "string",
+      "default": "FiraCode Nerd Font",
+      "min_length": 1,
+      "max_length": 256,
+      "writable": true
+    },
+    "width_tolerance": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 10000,
+      "writable": true
+    },
+    "layout_left": {
+      "type": "array",
+      "default": ["window-name"],
+      "items": "string",
+      "max_items": 32,
+      "writable": true
+    },
+    "layout_center": {
+      "type": "array",
+      "default": ["workspaces"],
+      "items": "string",
+      "max_items": 32,
+      "writable": true
+    },
+    "layout_right": {
+      "type": "array",
+      "default": ["wifi", "volume", "battery", "clock"],
+      "items": "string",
+      "max_items": 32,
+      "writable": true
+    },
+    "wifi_interval": {
+      "type": "int",
+      "default": 5,
+      "min": 1,
+      "max": 3600,
+      "writable": true
+    },
+    "wifi_show_ssid": {
+      "type": "bool",
+      "default": true,
+      "writable": true
+    },
+    "wifi_on_click": {
+      "type": "array",
+      "default": ["foot", "-e", "nmtui"],
+      "items": "string",
+      "max_items": 16,
+      "writable": true
+    },
+    "volume_step": {
+      "type": "float",
+      "default": 0.05,
+      "min": 0.001,
+      "max": 1.0,
+      "writable": true
+    },
+    "volume_max_volume": {
+      "type": "float",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 10.0,
+      "writable": true
+    },
+    "battery_low_threshold": {
+      "type": "int",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "writable": true
+    },
+    "icons": {
+      "type": "object",
+      "default": {},
+      "writable": true
+    }
+  },
+  "renames": {}
+}

@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.theos.Session1
+Exec=@BINDIR@/theos-sessiond --system-schema-dir @SCHEMA_DIR@
+SystemdService=theos-sessiond.service
