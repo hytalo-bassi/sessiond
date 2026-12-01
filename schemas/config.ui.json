@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "namespace": "config.ui",
+  "owner": "org.theos.sessiond",
+  "custom": true,
+  "keys": {
+    "accent": {
+      "type": "string",
+      "default": "",
+      "min_length": 0,
+      "max_length": 64,
+      "writable": true
+    },
+    "foreground": {
+      "type": "string",
+      "default": "",
+      "min_length": 0,
+      "max_length": 64,
+      "writable": true
+    },
+    "muted": {
+      "type": "string",
+      "default": "",
+      "min_length": 0,
+      "max_length": 64,
+      "writable": true
+    },
+    "background": {
+      "type": "string",
+      "default": "",
+      "min_length": 0,
+      "max_length": 64,
+      "writable": true
+    },
+    "border": {
+      "type": "string",
+      "default": "",
+      "min_length": 0,
+      "max_length": 64,
+      "writable": true
+    }
+  },
+  "renames": {}
+}

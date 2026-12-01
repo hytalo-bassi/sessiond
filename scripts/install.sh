@@ -24,7 +24,7 @@ DESTDIR=${DESTDIR:-}
 
 SERVICE_NAME=org.theos.Session1
 SYSTEMD_UNIT=theos-sessiond.service
-TOPBAR_SCHEMA=config.quickshell_topbar.json
+SHIPPED_SCHEMAS="config.launcher.json config.quickshell_topbar.json config.ui.json"
 
 case "$BINDIR" in
     /*) ;;
@@ -43,10 +43,12 @@ for binary in theos-sessiond theosctl; do
     fi
 done
 
-if [ ! -f "$SOURCE_DIR/schemas/$TOPBAR_SCHEMA" ]; then
-    echo "error: missing shipped schema $SOURCE_DIR/schemas/$TOPBAR_SCHEMA" >&2
-    exit 1
-fi
+for schema in $SHIPPED_SCHEMAS; do
+    if [ ! -f "$SOURCE_DIR/schemas/$schema" ]; then
+        echo "error: missing shipped schema $SOURCE_DIR/schemas/$schema" >&2
+        exit 1
+    fi
+done
 
 # Escape characters that are special in the sed replacement. Install paths are
 # embedded verbatim; a staging prefix must not leak into the generated files.
@@ -68,7 +70,9 @@ sed -e "s|@BINDIR@|$escaped_bindir|g" \
 
 install -Dm755 "$BIN_SOURCE/theos-sessiond" "$DESTDIR$BINDIR/theos-sessiond"
 install -Dm755 "$BIN_SOURCE/theosctl" "$DESTDIR$BINDIR/theosctl"
-install -Dm644 "$SOURCE_DIR/schemas/$TOPBAR_SCHEMA" "$DESTDIR$SCHEMA_DIR/$TOPBAR_SCHEMA"
+for schema in $SHIPPED_SCHEMAS; do
+    install -Dm644 "$SOURCE_DIR/schemas/$schema" "$DESTDIR$SCHEMA_DIR/$schema"
+done
 install -Dm644 "$tmp/$SERVICE_NAME.service" \
     "$DESTDIR$DBUS_SERVICES_DIR/$SERVICE_NAME.service"
 install -Dm644 "$tmp/$SYSTEMD_UNIT" "$DESTDIR$SYSTEMD_USER_DIR/$SYSTEMD_UNIT"
@@ -79,7 +83,9 @@ printf 'ok: %s/%s (Exec=%s/theos-sessiond --system-schema-dir %s)\n' \
     "$DBUS_SERVICES_DIR" "$SERVICE_NAME" "$BINDIR" "$SCHEMA_DIR"
 printf 'ok: %s/%s (ExecStart=%s/theos-sessiond --system-schema-dir %s)\n' \
     "$SYSTEMD_USER_DIR" "$SYSTEMD_UNIT" "$BINDIR" "$SCHEMA_DIR"
-printf 'ok: %s/%s\n' "$SCHEMA_DIR" "$TOPBAR_SCHEMA"
+for schema in $SHIPPED_SCHEMAS; do
+    printf 'ok: %s/%s\n' "$SCHEMA_DIR" "$schema"
+done
 
 if [ -z "$DESTDIR" ]; then
     printf 'note: reload the session bus and run systemctl --user daemon-reload\n'

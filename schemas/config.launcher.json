@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "namespace": "config.launcher",
+  "owner": "org.theos.launcher",
+  "custom": true,
+  "keys": {
+    "accent_color": {
+      "type": "string",
+      "default": "#7fc8ff",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "foreground_color": {
+      "type": "string",
+      "default": "#cccccc",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "background_color": {
+      "type": "string",
+      "default": "#181b22",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "corner_radius": {
+      "type": "int",
+      "default": 20,
+      "min": 0,
+      "max": 64,
+      "writable": true
+    },
+    "icon_size": {
+      "type": "int",
+      "default": 52,
+      "min": 16,
+      "max": 128,
+      "writable": true
+    },
+    "font_size": {
+      "type": "int",
+      "default": 13,
+      "min": 1,
+      "max": 72,
+      "writable": true
+    },
+    "grid_spacing": {
+      "type": "int",
+      "default": 5,
+      "min": 0,
+      "max": 32,
+      "writable": true
+    },
+    "horizontal_spacing": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "writable": true
+    },
+    "vertical_spacing": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "writable": true
+    },
+    "cell_width": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 512,
+      "writable": true
+    },
+    "cell_height": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 512,
+      "writable": true
+    },
+    "blur_enabled": {
+      "type": "bool",
+      "default": false,
+      "writable": true
+    },
+    "background_opacity": {
+      "type": "float",
+      "default": 0.92,
+      "min": 0.1,
+      "max": 1.0,
+      "writable": true
+    },
+    "border_color": {
+      "type": "string",
+      "default": "#2f3642",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "border_width": {
+      "type": "int",
+      "default": 1,
+      "min": 0,
+      "max": 8,
+      "writable": true
+    },
+    "panel_padding": {
+      "type": "int",
+      "default": 20,
+      "min": 8,
+      "max": 48,
+      "writable": true
+    },
+    "search_height": {
+      "type": "int",
+      "default": 52,
+      "min": 32,
+      "max": 96,
+      "writable": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "FiraCode Nerd Font",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "panel_width": {
+      "type": "int",
+      "default": 760,
+      "min": 480,
+      "max": 1920,
+      "writable": true
+    },
+    "panel_height": {
+      "type": "int",
+      "default": 540,
+      "min": 360,
+      "max": 1080,
+      "writable": true
+    },
+    "panel_top_margin": {
+      "type": "int",
+      "default": 96,
+      "min": 0,
+      "max": 400,
+      "writable": true
+    },
+    "auto_height": {
+      "type": "bool",
+      "default": true,
+      "writable": true
+    },
+    "columns": {
+      "type": "int",
+      "default": 5,
+      "min": 2,
+      "max": 12,
+      "writable": true
+    },
+    "rows": {
+      "type": "int",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "writable": true
+    },
+    "max_visible": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 500,
+      "writable": true
+    },
+    "max_results": {
+      "type": "int",
+      "default": 60,
+      "min": 1,
+      "max": 500,
+      "writable": true
+    },
+    "views": {
+      "type": "array",
+      "default": [
+        "all",
+        "favorites",
+        "recent",
+        "power"
+      ],
+      "items": "string",
+      "max_items": 16,
+      "writable": true
+    },
+    "bottom_actions": {
+      "type": "array",
+      "default": [
+        "all",
+        "favorites",
+        "recent",
+        "power"
+      ],
+      "items": "string",
+      "max_items": 16,
+      "writable": true
+    },
+    "power_enabled": {
+      "type": "bool",
+      "default": true,
+      "writable": true
+    },
+    "power_actions": {
+      "type": "array",
+      "default": [
+        "lock",
+        "logout",
+        "suspend",
+        "reboot",
+        "shutdown"
+      ],
+      "items": "string",
+      "max_items": 16,
+      "writable": true
+    },
+    "animation_duration": {
+      "type": "int",
+      "default": 180,
+      "min": 0,
+      "max": 2000,
+      "writable": true
+    },
+    "results_fade_from": {
+      "type": "float",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "tile_fade_from": {
+      "type": "float",
+      "default": 0.35,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "tile_selected_opacity": {
+      "type": "float",
+      "default": 0.14,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "input_surface_opacity": {
+      "type": "float",
+      "default": 0.92,
+      "min": 0.1,
+      "max": 1.0,
+      "writable": true
+    },
+    "muted_opacity": {
+      "type": "float",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "subtle_opacity": {
+      "type": "float",
+      "default": 0.6,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "idle_opacity": {
+      "type": "float",
+      "default": 0.06,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "hover_opacity": {
+      "type": "float",
+      "default": 0.12,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "selected_opacity": {
+      "type": "float",
+      "default": 0.18,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "focus_ring_opacity": {
+      "type": "float",
+      "default": 0.3,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "glyph_idle_opacity": {
+      "type": "float",
+      "default": 0.7,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "inactive_glyph_opacity": {
+      "type": "float",
+      "default": 0.88,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "divider_opacity": {
+      "type": "float",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "focus_bar_opacity": {
+      "type": "float",
+      "default": 0.7,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "blur_strength": {
+      "type": "float",
+      "default": 0.35,
+      "min": 0.0,
+      "max": 1.0,
+      "writable": true
+    },
+    "tile_idle_surface": {
+      "type": "string",
+      "default": "#61262b36",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "tile_hover_surface": {
+      "type": "string",
+      "default": "#8c3d424f",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "tile_idle_border": {
+      "type": "string",
+      "default": "#1fffffff",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "power_surface": {
+      "type": "string",
+      "default": "#bf33363d",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "focus_border_width": {
+      "type": "int",
+      "default": 1,
+      "min": 0,
+      "max": 8,
+      "writable": true
+    },
+    "focus_bar_width": {
+      "type": "int",
+      "default": 24,
+      "min": 0,
+      "max": 128,
+      "writable": true
+    },
+    "focus_bar_height": {
+      "type": "int",
+      "default": 2,
+      "min": 0,
+      "max": 16,
+      "writable": true
+    },
+    "name_gap": {
+      "type": "int",
+      "default": 8,
+      "min": 0,
+      "max": 32,
+      "writable": true
+    },
+    "section_gap": {
+      "type": "int",
+      "default": 8,
+      "min": 0,
+      "max": 32,
+      "writable": true
+    },
+    "section_spacing": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 48,
+      "writable": true
+    },
+    "grid_heading_gap": {
+      "type": "int",
+      "default": 6,
+      "min": 0,
+      "max": 32,
+      "writable": true
+    },
+    "nav_area_height": {
+      "type": "int",
+      "default": 40,
+      "min": 24,
+      "max": 96,
+      "writable": true
+    },
+    "result_label_width": {
+      "type": "int",
+      "default": 96,
+      "min": 32,
+      "max": 256,
+      "writable": true
+    },
+    "nav_icon_gap": {
+      "type": "int",
+      "default": 6,
+      "min": 0,
+      "max": 32,
+      "writable": true
+    },
+    "search_glyph_size": {
+      "type": "int",
+      "default": 18,
+      "min": 8,
+      "max": 48,
+      "writable": true
+    },
+    "search_text_gap": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 48,
+      "writable": true
+    },
+    "search_font_offset": {
+      "type": "int",
+      "default": 3,
+      "min": 0,
+      "max": 16,
+      "writable": true
+    },
+    "heading_font_offset": {
+      "type": "int",
+      "default": 1,
+      "min": 0,
+      "max": 8,
+      "writable": true
+    },
+    "nav_icon_offset": {
+      "type": "int",
+      "default": 3,
+      "min": 0,
+      "max": 8,
+      "writable": true
+    },
+    "blur_max": {
+      "type": "int",
+      "default": 12,
+      "min": 0,
+      "max": 64,
+      "writable": true
+    },
+    "power_item_height": {
+      "type": "int",
+      "default": 38,
+      "min": 24,
+      "max": 96,
+      "writable": true
+    },
+    "power_item_radius": {
+      "type": "int",
+      "default": 8,
+      "min": 0,
+      "max": 32,
+      "writable": true
+    },
+    "power_item_gap": {
+      "type": "int",
+      "default": 8,
+      "min": 0,
+      "max": 32,
+      "writable": true
+    },
+    "power_item_inset": {
+      "type": "int",
+      "default": 36,
+      "min": 0,
+      "max": 128,
+      "writable": true
+    },
+    "power_item_padding": {
+      "type": "int",
+      "default": 14,
+      "min": 0,
+      "max": 48,
+      "writable": true
+    }
+  },
+  "renames": {}
+}

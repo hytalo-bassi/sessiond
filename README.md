@@ -205,8 +205,9 @@ This copies both binaries into `$PREFIX/bin`, installs the D-Bus activation
 file at `$XDG_DATA_HOME/dbus-1/services/org.theos.Session1.service`, installs a
 `Type=dbus` systemd user service at
 `$XDG_DATA_HOME/systemd/user/theos-sessiond.service`, and installs the shipped
-topbar schema at `$XDG_DATA_HOME/theos/schemas.d`. Both service files pass
-`--system-schema-dir` so the schema is available without root. Reload the
+launcher, topbar, and `config.ui` schemas at
+`$XDG_DATA_HOME/theos/schemas.d`. Both service files pass
+`--system-schema-dir` so the schemas are available without root. Reload the
 session bus and run `systemctl --user daemon-reload` after installation.
 
 With the activation file visible to the session bus, any client request —

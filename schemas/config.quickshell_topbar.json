@@ -86,6 +86,90 @@
       "max": 100,
       "writable": true
     },
+    "foreground": {
+      "type": "string",
+      "default": "#cccccc",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "accent": {
+      "type": "string",
+      "default": "#d0d0d0",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "font_size": {
+      "type": "int",
+      "default": 13,
+      "min": 1,
+      "max": 72,
+      "writable": true
+    },
+    "tooltip_background": {
+      "type": "string",
+      "default": "#202020",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "tooltip_foreground": {
+      "type": "string",
+      "default": "#cccccc",
+      "min_length": 1,
+      "max_length": 64,
+      "writable": true
+    },
+    "tooltip_margin": {
+      "type": "int",
+      "default": 15,
+      "min": 0,
+      "max": 128,
+      "writable": true
+    },
+    "tooltip_edge_margin": {
+      "type": "int",
+      "default": 4,
+      "min": 0,
+      "max": 64,
+      "writable": true
+    },
+    "tooltip_pad_x": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 64,
+      "writable": true
+    },
+    "tooltip_pad_y": {
+      "type": "int",
+      "default": 5,
+      "min": 0,
+      "max": 64,
+      "writable": true
+    },
+    "tooltip_radius": {
+      "type": "int",
+      "default": 8,
+      "min": 0,
+      "max": 64,
+      "writable": true
+    },
+    "tooltip_slide": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 128,
+      "writable": true
+    },
+    "hover_delay": {
+      "type": "int",
+      "default": 400,
+      "min": 0,
+      "max": 10000,
+      "writable": true
+    },
     "icons": {
       "type": "object",
       "default": {},
