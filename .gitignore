@@ -1,1 +1,12 @@
+# Rust build outputs
 /target/
+
+# Editor and OS metadata
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local environment and private configuration
+.env
+*.local

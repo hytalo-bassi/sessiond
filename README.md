@@ -8,8 +8,7 @@ values, and daemon-owned JSON overrides supply runtime mutations.
 Phase 3 D-Bus API is implemented as a thin façade over that engine, and both
 `theosctl` and the standalone `theos-sessiond` daemon use that public API. The
 authoritative behavioral specification is
-[`docs/architecture.md`](docs/architecture.md);
-[`docs/technical-report.md`](docs/technical-report.md) is the research artifact.
+[`docs/architecture.md`](docs/architecture.md).
 
 It is a configuration authority and service process, not an application
 launcher, database, or general-purpose IPC framework. See
@@ -31,8 +30,6 @@ launcher, database, or general-purpose IPC framework. See
   snapshot optimization.
 - [`docs/architecture.md`](docs/architecture.md) — authoritative behavioral
   specification.
-- [`docs/technical-report.md`](docs/technical-report.md) — research and
-  implementation plan.
 
 ## Implemented
 

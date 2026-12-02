@@ -1,7 +1,6 @@
-# Theos Session Manager — Architecture Specification (MVP)
+# sessiond — Architecture Specification (MVP)
 
-
-`theos-sessiond` is a session-level configuration service. One daemon holds the effective configuration of the Theos session. Quickshell, the OSD, the launcher, scripts and every other program read it and subscribe to it over D-Bus instead of parsing files. This MVP covers configuration only; runtime state is deferred (§21).
+`theos-sessiond` is a session-level configuration service. One daemon holds the effective configuration of the theOS session. Quickshell, the OSD, the launcher, scripts and every other program read it and subscribe to it over D-Bus instead of parsing files. This MVP covers configuration only; runtime state is deferred (§21).
 
 ## 1. Purpose and MVP Scope
 
@@ -14,14 +13,6 @@ The daemon provides:
 - Atomic, durable persistence with few disk writes.
 - Bounded resource use per client, and near-zero idle cost.
 - Minimal dependencies, with no desktop-environment or shell dependency.
-
-| In the MVP | Deferred (§21) |
-| --- | --- |
-| `config.*`, `extensions.*` and read-only `meta` namespaces | `state.*` runtime namespaces and runtime providers |
-| Schema files, custom keys, ownership, registration | Runtime batching and latest-value coalescing |
-| Layered configuration, overrides, hot reload | Notification-style events, derived state, event journal |
-| D-Bus API, revisions, resynchronization |  |
-| `theosctl` command-line client |  |
 
 ---
 
@@ -77,8 +68,6 @@ Responsibilities:
 ## 4. Daemon
 
 **Name:** `theos-sessiond`.
-
-**Language:** Rust preferred, subject to evaluating the D-Bus, filesystem-watching, JSON, YAML and async libraries. Priorities: low idle consumption, fast startup, small dependency footprint, reliable asynchronous IPC, safe concurrency, robust file handling. The daemon never spawns processes for ordinary requests.
 
 **Lifecycle**
 

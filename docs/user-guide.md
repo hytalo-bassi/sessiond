@@ -398,5 +398,3 @@ a reconciling reload when the watch returns.
 - [`performance.md`](performance.md) — recorded measurements and the snapshot
   optimization.
 - [`architecture.md`](architecture.md) — authoritative behavior specification.
-- [`technical-report.md`](technical-report.md) — research and implementation
-  plan.

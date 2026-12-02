@@ -192,5 +192,4 @@ interface with a transition plan. No such change is present today.
 
 For current usage, see [`user-guide.md`](user-guide.md),
 [`cli.md`](cli.md), and [`use-cases.md`](use-cases.md). Measurement details are
-in [`performance.md`](performance.md). Research decisions and the original
-implementation plan are in [`technical-report.md`](technical-report.md).
+in [`performance.md`](performance.md).
