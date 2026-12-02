@@ -25,6 +25,8 @@ Usage:
 
 Commands:
   get <path>                         Read one effective value
+  get <namespace> --all              Read every value in a namespace
+  get <namespace> --fields <list>    Read selected fields (comma-separated)
   set <path> <value> [OPTIONS]       Apply a validated mutation
   reset <path> [OPTIONS]             Remove an override
   schema show <namespace>            Read a namespace schema
@@ -63,6 +65,8 @@ pub enum Command {
     Version,
     Get {
         path: String,
+        all: bool,
+        fields: Option<Vec<String>>,
     },
     Set {
         path: String,
@@ -223,10 +227,41 @@ where
     let rest = &tokens[1..];
     let command = match command.as_str() {
         "get" => {
-            let positional = positional(rest)?;
+            let (positional, all, fields) = get_args(rest)?;
             exact_count("get", &positional, 1)?;
-            Command::Get {
-                path: parse_path(&positional[0])?,
+            if all && fields.is_some() {
+                return Err(CliError::InvalidValue(
+                    "--all and --fields are mutually exclusive".to_string(),
+                ));
+            }
+            let target = &positional[0];
+            if all || fields.is_some() {
+                // The target is a namespace; field names are resolved relative
+                // to it (e.g. `config.ui` + `panel` -> `config.ui.panel`).
+                let namespace = parse_namespace(target)?;
+                let fields = fields
+                    .map(|names| {
+                        names
+                            .into_iter()
+                            .map(|name| {
+                                let full = format!("{namespace}.{name}");
+                                parse_path(&full)?;
+                                Ok(full)
+                            })
+                            .collect::<Result<Vec<_>, CliError>>()
+                    })
+                    .transpose()?;
+                Command::Get {
+                    path: namespace,
+                    all,
+                    fields,
+                }
+            } else {
+                Command::Get {
+                    path: parse_path(target)?,
+                    all: false,
+                    fields: None,
+                }
             }
         }
         "set" => {
@@ -364,6 +399,64 @@ fn mutation_args(tokens: &[Token]) -> Result<(Vec<String>, Option<u64>, bool), C
     Ok((positional, expected_revision, wait_durable))
 }
 
+/// Parses `get` arguments: one positional target plus optional `--all` or
+/// `--fields <list>` selectors. The two selectors are mutually exclusive.
+#[allow(clippy::type_complexity)]
+fn get_args(tokens: &[Token]) -> Result<(Vec<String>, bool, Option<Vec<String>>), CliError> {
+    let mut positional = Vec::new();
+    let mut all = false;
+    let mut fields = None;
+    let mut index = 0;
+
+    while index < tokens.len() {
+        match &tokens[index] {
+            Token::Literal(text) => {
+                positional.push(text.clone());
+                index += 1;
+            }
+            Token::Arg(text) if text == "--all" => {
+                all = true;
+                index += 1;
+            }
+            Token::Arg(text) if text == "--fields" => {
+                let value = tokens
+                    .get(index + 1)
+                    .ok_or_else(|| CliError::MissingOptionValue("--fields".to_string()))?;
+                fields = Some(parse_fields(value.text())?);
+                index += 2;
+            }
+            Token::Arg(text) if text.starts_with("--fields=") => {
+                fields = Some(parse_fields(&text["--fields=".len()..])?);
+                index += 1;
+            }
+            Token::Arg(text) if text.starts_with('-') => {
+                return Err(CliError::UnknownOption(text.clone()));
+            }
+            Token::Arg(text) => {
+                positional.push(text.clone());
+                index += 1;
+            }
+        }
+    }
+
+    Ok((positional, all, fields))
+}
+
+/// Splits a comma-separated `--fields` list into trimmed, non-empty names.
+fn parse_fields(value: &str) -> Result<Vec<String>, CliError> {
+    let mut fields = Vec::new();
+    for name in value.split(',') {
+        let name = name.trim();
+        if name.is_empty() {
+            return Err(CliError::InvalidValue(
+                "--fields contains an empty field name".to_string(),
+            ));
+        }
+        fields.push(name.to_string());
+    }
+    Ok(fields)
+}
+
 fn exact_count(command: &'static str, values: &[String], expected: usize) -> Result<(), CliError> {
     if values.len() == expected {
         Ok(())
@@ -494,9 +587,15 @@ pub fn help_text(topic: Option<&str>) -> &'static str {
         Some("get") => {
             "\
 Usage: theosctl get <path> [--json]
+       theosctl get <namespace> --all [--json]
+       theosctl get <namespace> --fields \"field1,field2,...\" [--json]
 
-Reads one effective value and the revision that produced it. `meta.*` paths
-are readable. The daemon remains the authority; no configuration file is read."
+Reads one effective value and the revision that produced it. `--all` returns
+every effective value in a namespace; `--fields` returns only the named fields,
+resolved relative to the namespace (e.g. `config.ui` + `panel` -> the value at
+`config.ui.panel`). `--all` and `--fields` are mutually exclusive and both
+require a namespace, not a leaf path. `meta.*` paths are readable. The daemon
+remains the authority; no configuration file is read."
         }
         Some("set") => {
             "\
@@ -652,21 +751,62 @@ fn print_runtime_error(error: &ClientError, json: bool) {
 pub async fn execute(args: Args) -> Result<(), ClientError> {
     let client = SessionClient::connect().await?;
     match args.command {
-        Command::Get { path } => {
-            let key = client.get(&path).await?;
-            let value = value_to_json(&key.value)?;
-            if args.json {
-                println!(
-                    "{}",
-                    json!({
-                        "command": "get",
-                        "path": path,
-                        "revision": key.revision,
-                        "value": value,
-                    })
-                );
+        Command::Get { path, all, fields } => {
+            if all || fields.is_some() {
+                // One snapshot round trip covers both selectors, keeping the
+                // added daemon work to a single GetSnapshot call.
+                let snapshot = client.snapshot(std::slice::from_ref(&path)).await?;
+                let revision = snapshot
+                    .namespace_revisions
+                    .get(&path)
+                    .copied()
+                    .unwrap_or(snapshot.revision);
+                let selected: WireMap = match &fields {
+                    Some(names) => {
+                        let mut map = WireMap::new();
+                        for name in names {
+                            let variant = snapshot.data.get(name).ok_or_else(|| {
+                                ClientError::new("UNKNOWN_KEY", format!("unknown key {name}"))
+                            })?;
+                            map.insert(name.clone(), variant.clone());
+                        }
+                        map
+                    }
+                    None => snapshot.data.clone(),
+                };
+                if args.json {
+                    let values = wire_map_to_json(&selected)?;
+                    println!(
+                        "{}",
+                        json!({
+                            "command": "get",
+                            "namespace": path,
+                            "revision": revision,
+                            "values": values,
+                        })
+                    );
+                } else {
+                    for (name, variant) in &selected {
+                        let value = value_from_variant(variant)?;
+                        println!("{name}={}", value_to_json(&value)?);
+                    }
+                }
             } else {
-                println!("{value}");
+                let key = client.get(&path).await?;
+                let value = value_to_json(&key.value)?;
+                if args.json {
+                    println!(
+                        "{}",
+                        json!({
+                            "command": "get",
+                            "path": path,
+                            "revision": key.revision,
+                            "value": value,
+                        })
+                    );
+                } else {
+                    println!("{value}");
+                }
             }
         }
         Command::Set {
@@ -854,9 +994,45 @@ mod tests {
         assert_eq!(
             args.command,
             Command::Get {
-                path: "config.panel.height".to_string()
+                path: "config.panel.height".to_string(),
+                all: false,
+                fields: None,
             }
         );
+    }
+
+    #[test]
+    fn parses_get_all_and_fields() {
+        let all = parse_str(&["get", "config.ui", "--all"]).expect("get --all parses");
+        assert_eq!(
+            all.command,
+            Command::Get {
+                path: "config.ui".to_string(),
+                all: true,
+                fields: None,
+            }
+        );
+
+        let fields = parse_str(&["get", "config.ui", "--fields", "panel,height"])
+            .expect("get --fields parses");
+        assert_eq!(
+            fields.command,
+            Command::Get {
+                path: "config.ui".to_string(),
+                all: false,
+                fields: Some(vec![
+                    "config.ui.panel".to_string(),
+                    "config.ui.height".to_string(),
+                ]),
+            }
+        );
+    }
+
+    #[test]
+    fn get_all_and_fields_are_mutually_exclusive() {
+        let error = parse_str(&["get", "config.ui", "--all", "--fields", "panel"])
+            .expect_err("mutually exclusive selectors are rejected");
+        assert!(matches!(error, CliError::InvalidValue(_)));
     }
 
     #[test]
